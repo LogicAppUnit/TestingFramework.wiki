@@ -1,7 +1,7 @@
 # Contents
 * [[Home]]
 * [[Using the Testing Framework]]
-  * Checking (Asserting) the Workflow Run
+  * [[Checking (Asserting) the Workflow Run]]
 * [[Test Configuration]]
 * [[Azurite]]
 * [[Local Settings File]]

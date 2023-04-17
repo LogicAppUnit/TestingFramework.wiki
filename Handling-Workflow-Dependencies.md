@@ -14,6 +14,6 @@ The testing framework will automatically remove the following dependencies when 
 - [[Actions that use a Managed API Connector]]
 - [[External URLs configured in the Settings file]]
 
-The testing framework will also remove any [[retry policies]] for actions to improve the run-time execution of tests.
+The testing framework will also remove any [[retry policies]] for actions to improve the run-time execution time for the tests.
 
 These features are described in the next sections.
