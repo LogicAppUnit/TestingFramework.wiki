@@ -9,3 +9,7 @@
 * [[Handling Workflow Dependencies]]
   * [[Workflow Triggers]]
   * [[Invoke Workflow Actions]]
+  * [[Actions that use a non-HTTP Built-In Service Provider Connector]]
+  * [[Actions that use a Managed API Connector]]
+  * [[External URLs configured in the Settings file]]
+* [[Retry Policies]]

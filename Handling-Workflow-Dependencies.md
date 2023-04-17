@@ -3,10 +3,10 @@ A workflow usually has dependencies on one or more external services. For exampl
 The testing framework will automatically remove the following dependencies when a workflow is tested:
 
 - [[Workflow Triggers]] that use a non-HTTP connector
-- [[Invoke Workflow actions|Invoke Workflow Actions]] that call a child workflow
-- Actions that use a non-HTTP built-in service provider connector
-- Actions that use a Managed API connector
-- External URLs configured in the `local.settings.json` file
+- [[Invoke Workflow actions]] that call a child workflow
+- [[Actions that use a non-HTTP Built-In Service Provider Connector]]
+- [[Actions that use a Managed API Connector]]
+- [[External URLs configured in the Settings file]]
 
 The testing framework will also remove any retry policies for actions to improve the run-time execution of tests.
 
