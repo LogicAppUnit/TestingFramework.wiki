@@ -7,7 +7,7 @@ Each Logic App includes a mandatory settings file. The default name for this fil
 
 ## Overriding Settings Values in a Test
 
-The testing framework will use the Logic App's settings file for each workflow that is tested. There may be a scenario where a test case wants to exercise a scenario which requires different values for one or more settings. One example would be a feature flag that needs to be enabled to allow testing of the feature.
+The testing framework will use the Logic App's settings file for each workflow that is tested. There may be a scenario where a test case wants to exercise a scenario which requires different values for one or more settings. An example would be a feature flag that needs to be enabled to allow testing of the feature.
 
 A test author can implement this by using the `WorkflowTestBase.CreateTestRunner(Dictionary<string, string>)` overload when creating the `TestRunner` and passing a dictionary containing the settings to be overridden and their values.
 
