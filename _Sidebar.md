@@ -1,6 +1,6 @@
 # Contents
 * [[Home]]
-* [[Using the Testing Framework]
+* [[Using the Testing Framework]]
 * [[Test Configuration]]
 * [[Azurite]]
 * [[Local Settings File]]
