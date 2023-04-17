@@ -1,6 +1,7 @@
 # Contents
 * [[Home]]
 * [[Using the Testing Framework]]
+  * Checking (Asserting) the Workflow Run
 * [[Test Configuration]]
 * [[Azurite]]
 * [[Local Settings File]]
@@ -12,4 +13,5 @@
   * [[Actions that use a non-HTTP Built-In Service Provider Connector]]
   * [[Actions that use a Managed API Connector]]
   * [[External URLs configured in the Settings file]]
-* [[Retry Policies]]
+  * [[Retry Policies]]
+* [[Summary of Test Configuration Options]]
