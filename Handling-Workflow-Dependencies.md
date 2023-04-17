@@ -2,7 +2,7 @@ A workflow usually has dependencies on one or more external services. For exampl
 
 The testing framework will automatically remove the following dependencies when a workflow is tested:
 
-- [[Workflow Triggers|Triggers]] that use a non-HTTP connector
+- [[Workflow Triggers]] that use a non-HTTP connector
 - [[Invoke Workflow actions|Invoke Workflow Actions]] that call a child workflow
 - Actions that use a non-HTTP built-in service provider connector
 - Actions that use a Managed API connector
