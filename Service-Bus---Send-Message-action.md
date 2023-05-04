@@ -1,4 +1,6 @@
-This is an example of a JSON message that is created by a workflow for a mocked **Service Bus Send Message** action.
+This is an example of JSON request message content that is created by a workflow for a mocked **Service Bus Send Message** action. No response content is expected.
+
+## Request
 
 The name of the topic or queue is located in the `entityName` field. The content of the Service Bus message is located in the `message.contentData` field.
 
@@ -28,4 +30,3 @@ The name of the topic or queue is located in the `entityName` field. The content
   }
 }
 ```
- 

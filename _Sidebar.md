@@ -16,4 +16,4 @@
   * [[Retry Policies]]
 * [[Summary of Test Configuration Options]]
 * Example mock requests and responses
-  * [[Service-Bus---Send-Message-action]]
+  * [[Service Bus - Send Message action]]
