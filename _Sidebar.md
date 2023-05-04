@@ -15,3 +15,5 @@
   * [[External URLs configured in the Settings file]]
   * [[Retry Policies]]
 * [[Summary of Test Configuration Options]]
+* Example mock requests and responses
+  * [[Service-Bus---Send-Message-action]]
