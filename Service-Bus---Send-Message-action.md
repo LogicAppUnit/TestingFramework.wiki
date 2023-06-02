@@ -1,4 +1,4 @@
-This is an example of JSON request message content that is created by a workflow for a mocked **Service Bus Send Message** action. No response content is expected.
+This is an example of JSON request message content for a mocked Service Bus `Send Message` action. No response content is expected.
 
 ## Request
 

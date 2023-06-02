@@ -17,3 +17,5 @@
 * [[Summary of Test Configuration Options]]
 * Example mock requests and responses
   * [[Service Bus - Send Message action]]
+  * [[SMTP - Send Email action]]
+  * [[Storage Blob - Upload Blob action]]*
