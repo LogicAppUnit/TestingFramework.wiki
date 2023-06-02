@@ -66,7 +66,7 @@ The properties of the blob are included in the response.
 
 ## Failed Response
 
-This is an example of a response indicating that the upload failed because a blob with the same name already exists in the container:
+This response indicates that the upload failed because a blob with the same name already exists in the container:
 
 ```json
 {
@@ -78,7 +78,7 @@ This is an example of a response indicating that the upload failed because a blo
 }
 ```
 
-This is an example of a response indicating that the blob content is missing in the request:
+This response indicates that the blob content is missing in the request:
 
 ```json
 {

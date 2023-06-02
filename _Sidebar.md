@@ -18,4 +18,5 @@
 * Example mock requests and responses
   * [[Service Bus - Send Message action]]
   * [[SMTP - Send Email action]]
-  * [[Storage Blob - Upload Blob action]]*
+  * [[Storage Blob - Upload Blob action]]
+  * [[SQL - Execute Query action]]
