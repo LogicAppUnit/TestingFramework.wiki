@@ -2,7 +2,7 @@ Every workflow has a trigger that is used to start the execution of the workflow
 
 A HTTP trigger does not have any dependencies on an external system, but other trigger types do. This includes Service Bus triggers, Event Hub triggers and Event Grid triggers. When unit testing a workflow with one of these trigger types, the dependency needs to be removed. The testing framework does this by replacing a non-HTTP trigger with a HTTP trigger. This allows each workflow to be started by the testing framework using a HTTP request.
 
-Replacing the trigger like this does not affect the functionality of the workflow or change the behaviour. Every trigger creates a JSON message which is then processed by the actions in the workflow. The structure of the JSON message differs for each type of trigger, but as long as the same message structure is used in the request for the HTTP trigger, the rest of the workflow will execute in exactly the same way.
+Replacing the trigger like this does not affect the functionality of the workflow or change the behaviour. Every trigger creates a JSON message which is then processed by the actions in the workflow. The structure of the JSON message differs for each type of trigger, but as long as the message structure used in the request for the HTTP trigger matches the message structure created by the non-HTTP trigger, the rest of the workflow will execute in exactly the same way.
 
 As an example, this is a Service Bus trigger that receives a message from a topic using a peek-lock:
 
@@ -78,3 +78,8 @@ The test execution log will include logging to show when a non-HTTP trigger has 
 ```txt
 Replacing workflow trigger 'When_messages_are_available_in_a_topic_subscription_(peek-lock)' with a HTTP Request trigger.
 ```
+
+
+## Response Status Code
+
+The testing framework does not add a `Response` action to the workflow definition. This means that the workflow being tested will return a synchronous HTTP 202 (Accepted) response to the test runner. The test case will see a HTTP 202 status code for the response to the `TestRunner.TriggerWorkflow()` method.
