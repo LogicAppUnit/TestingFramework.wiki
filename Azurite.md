@@ -1,4 +1,4 @@
-Standard Logic Apps have a dependency on Azure Storage services such as Blob, File Share, Queue and Table for metadata, run-time state and run history. When Standard Logic apps are run in a local development environment, Azurite is used to emulate the Azure Storage services. If Azurite is not installed or is not running in the local environment, workflows cannot be run.
+Standard Logic Apps have a dependency on Azure Storage services such as Blob, File Share, Queue and Table for metadata, run-time state and run history. When Standard Logic apps are run in a local development environment, Azurite is used to [emulate the Azure Storage services](https://learn.microsoft.com/en-us/azure/logic-apps/create-single-tenant-workflows-visual-studio-code#storage-requirements). If Azurite is not installed or is not running in the local environment, workflows cannot be run.
 
 The testing framework assumes that the environment in which the tests are running has Azurite installed.
 
@@ -31,5 +31,11 @@ If you have configured Azurite to use different ports, the automatic check can b
 }
 ```
 
-This Azurite port check can be disabled by setting the `azurite.enableAzuritePortCheck` option in the `testConfiguration.json` file to `false`. The default is `true`.
+This Azurite port check can be disabled by setting the `azurite.enableAzuritePortCheck` option in the `testConfiguration.json` file to `false`:
 
+```json
+"azurite": {
+    "enableAzuritePortCheck": false
+}
+
+The default value is `true`.
