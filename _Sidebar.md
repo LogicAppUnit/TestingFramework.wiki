@@ -16,7 +16,11 @@
   * [[Retry Policies]]
 * [[Summary of Test Configuration Options]]
 * [[Example Built-In Connector Mock Requests and Responses]]
-  * [[Service Bus Send Message action]]
-  * [[SMTP Send Email action]]
-  * [[Storage Account Upload Blob action]]
-  * [[SQL Execute Query action]]
+  * Service Bus
+    * [Send Message action](Service-Bus-Send-Message-action)
+  * SMTP
+    * [Send Email action](SMTP-Send-Email-action)
+  * Storage Account
+    * [Upload Blob action](Storage-Account-Upload-Blob-action)
+  * SQL Server
+    * [Execute Query action](SQL-Execute-Query-action)
