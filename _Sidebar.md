@@ -15,7 +15,7 @@
   * [[External URLs configured in the Settings file]]
   * [[Retry Policies]]
 * [[Summary of Test Configuration Options]]
-* Example mock requests and responses
+* [[Example Built-In Connector Mock Requests and Responses]]
   * [[Service Bus - Send Message action]]
   * [[SMTP - Send Email action]]
   * [[Storage Blob - Upload Blob action]]
