@@ -14,4 +14,4 @@ The contents of the `parameters` attribute in the original action configuration 
 - SQL Server
   - [Execute Query action](SQL-Execute-Query-action)
 
-  Replacing the built-in connector for an action does not affect the functionality of the workflow action or change the behaviour of the workflow.
+Replacing the built-in connector for an action does not affect the functionality of the workflow action or change the behaviour of the workflow.
