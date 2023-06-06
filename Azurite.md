@@ -37,5 +37,6 @@ This Azurite port check can be disabled by setting the `azurite.enableAzuritePor
 "azurite": {
     "enableAzuritePortCheck": false
 }
+```
 
 The default value is `true`.
