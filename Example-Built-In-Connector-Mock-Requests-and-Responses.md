@@ -12,4 +12,4 @@ The contents of the `parameters` attribute in the original action configuration 
   -  [Upload Blob action](Storage-Account-Upload-Blob-action)
 
 - SQL Server
-  - [Execute Query action](SQL---Execute-Query-action)
+  - [Execute Query action](SQL-Execute-Query-action)
