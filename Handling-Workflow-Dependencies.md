@@ -10,7 +10,7 @@ The testing framework will automatically remove the following dependencies when 
 
 - [[Workflow Triggers]] that use a non-HTTP connector
 - [[Invoke Workflow actions]] that call a child workflow
-- [[Actions that use a non-HTTP Built-In Service Provider Connector]]
+- [[Actions that use a Built-In Service Provider Connector]]
 - [[Actions that use a Managed API Connector]]
 - [[External URLs configured in the Settings file]]
 
