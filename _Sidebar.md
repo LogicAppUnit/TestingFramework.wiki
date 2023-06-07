@@ -21,6 +21,7 @@
   * SMTP
     * [Send Email action](SMTP-Send-Email-action)
   * Storage Account
+    * [Read Blob Content action](Storage-Account-Read-Blob-Content-action)
     * [Upload Blob action](Storage-Account-Upload-Blob-action)
   * SQL Server
     * [Execute Query action](SQL-Execute-Query-action)
