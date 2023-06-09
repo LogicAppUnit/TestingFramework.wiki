@@ -1,6 +1,7 @@
 # Contents
 * [[Home]]
 * [[Using the Testing Framework]]
+  * [[Running a Test]]
   * [[Checking (Asserting) the Workflow Run]]
 * [[Test Configuration]]
 * [[Azurite]]
