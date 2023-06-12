@@ -65,11 +65,11 @@ The `ContentHelper` class is part of the testing framework and contains methods 
 
 ## Creating Call-Back URLs
 
-You may have a workflow which receives a message that contains a callback URL and the workflow then makes a request using the callback URL. For example, a workflow may be triggered by an event notification, but the workflow then needs to use the callback URL in the notification to read the details of the changed object.
+You may have a workflow which receives a message that contains a callback URL and the workflow then makes a request using the callback URL. For example, a workflow may be triggered by an event notification, and the workflow uses the callback URL in the notification to read the details of the changed object.
 
 The callback URL must be a URL pointing at the mock HTTP server, otherwise the test framework cannot "see" the request (because it will be sent somewhere else). To implement the test correctly, the base URL and port in the callback URL must refer to the mock HTTP server. You can get the URL for the mock HTTP server using the `WorkflowTestBase.MockTestWorkflowHostUri` property.
 
-This example shows a method in a test class (that inherits from `WorkflowTestBase`) that uses the `MockTestWorkflowHostUri` property and string interpolation to create the value for `resourceURI` which is a callback URL:
+This example shows a method in a test class (that inherits from `WorkflowTestBase`) that creates an event trigger. The code uses the `MockTestWorkflowHostUri` property and string interpolation to create a value for `resourceURI` which is a callback URL:
 
 ```cs
 public static StringContent CreateTriggerRequest()
@@ -80,12 +80,12 @@ public static StringContent CreateTriggerRequest()
         correlationId = "9b6f8da4-13eb-48ac-851c-ae5c00a8e671",
         sourceSystem = "SystemOne",
         timestamp = "2022-03-18T10:14:56.8012126Z",
-        type = "CustomerUpdated",
+        type = "CustomerCreated",
         customerId = 12345,
         resourceId = "12345",
-        resourceURI = $"{MockTestWorkflowHostUri}/api/v1/customer/12345"
+        resourceURI = $"{MockTestWorkflowHostUri}/api/v2/customer/12345"
     });
 }
 ```
 
-The value of the `MockTestWorkflowHostUri` property depends on the platform that is being used (Windows, Linux or MacOS). For Windows it will be `http://<machine name>:7075`.
+The value of the `MockTestWorkflowHostUri` property depends on the platform that is being used (Windows, Linux or MacOS). For Windows it will be `http://<machine name>:7075`, for Linux and MacOS it will be `http://localhost:7075`.
