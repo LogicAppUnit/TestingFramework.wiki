@@ -15,6 +15,7 @@
   * [[Actions that use a Managed API Connector]]
   * [[External URLs configured in the Settings file]]
   * [[Retry Policies]]
+* [[Automated testing using a DevOps pipeline]]
 * [[Summary of Test Configuration Options]]
 * [[Example Built-In Connector Mock Requests and Responses]]
   * Service Bus
