@@ -11,7 +11,7 @@ The key parts of the YAML file are shown below. Note that this YAML file targets
 
 - Install the .NET 6.0 SDK:
 
-```
+```yaml
 - name: Setup .NET
   uses: actions/setup-dotnet@v3
   with:
@@ -20,7 +20,7 @@ The key parts of the YAML file are shown below. Note that this YAML file targets
 
  - Restore NuGet dependencies and build the solution:
 
-``` 
+``` yaml
 - name: Restore dependencies
   run: dotnet restore
 
@@ -30,7 +30,7 @@ The key parts of the YAML file are shown below. Note that this YAML file targets
 
 - Install and configure the Logic Apps runtime environment, this includes the Azure Functions Core tools, node and Azurite:
 
-```
+```yaml
 - name: Setup node
   uses: actions/setup-node@v3
   with:
@@ -48,7 +48,7 @@ The key parts of the YAML file are shown below. Note that this YAML file targets
 
 - And finally, run the tests:
 
-```
+```yaml
 - name: Run tests
   run: dotnet test --no-restore --verbosity normal --logger "trx"
 ```
@@ -60,7 +60,7 @@ The key parts of the DevOps pipeline YAML file are shown below. Note that this Y
 
 - Install the .NET 6.0 SDK:
 
-```
+```yaml
 - task: UseDotNet@2
   displayName: 'Setup .Net'
   inputs:
@@ -71,7 +71,7 @@ The key parts of the DevOps pipeline YAML file are shown below. Note that this Y
 
 - Restore NuGet dependencies and build the solution:
 
-```
+```yaml
 - task: DotNetCoreCLI@2
   displayName: 'Restore dependencies'
   inputs:
@@ -88,7 +88,7 @@ The key parts of the DevOps pipeline YAML file are shown below. Note that this Y
 
 - Install and configure the Logic Apps runtime environment, this includes the Azure Functions Core tools, node and Azurite:
 
-```
+```yaml
 - task: NodeTool@0
   displayName: 'Install node'
   inputs:
@@ -114,7 +114,7 @@ The key parts of the DevOps pipeline YAML file are shown below. Note that this Y
 
 - And finally, run the tests:
 
-```
+```yaml
 - task: DotNetCoreCLI@2
   displayName: 'Run tests'
   inputs:
