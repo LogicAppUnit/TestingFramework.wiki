@@ -76,6 +76,7 @@ The key parts of the DevOps pipeline YAML file are shown below. Note that this Y
   displayName: 'Restore dependencies'
   inputs:
     command: restore
+    verbosityRestore: Normal
     projects: '$(System.DefaultWorkingDirectory)/**/*.Tests.csproj'
 
 - task: DotNetCoreCLI@2
@@ -119,6 +120,7 @@ The key parts of the DevOps pipeline YAML file are shown below. Note that this Y
   displayName: 'Run tests'
   inputs:
     command: test
+    arguments: '--no-restore'
     projects: '$(System.DefaultWorkingDirectory)/**/*.Tests.csproj'
     publishTestResults: true
 ```
