@@ -6,4 +6,4 @@ The various test configuration options are described in the following sections. 
 {}
 ```
 
-This [sumary](Summary-of-Test-Configuration-Options) shows all of the configuration options available.
+This [summary](Summary-of-Test-Configuration-Options) shows all of the configuration options available.
