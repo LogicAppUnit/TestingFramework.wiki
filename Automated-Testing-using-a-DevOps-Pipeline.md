@@ -7,7 +7,7 @@ The following sections show example pipeline definitins for GitHub Actions and A
 
 The LogicAppUnit testing framework in GitHub includes an action that builds the code and runs a set of unit tests. The action YAML file is stored in the code repo: `.github/workflows/build.yml`.
 
-The key parts of the YAML file are shown below. Note that this YAML file targets an Ubuntu (Linux) build agent.
+The key parts of the YAML file are shown below.
 
 - Install the .NET 6.0 SDK:
 
@@ -44,6 +44,7 @@ The key parts of the YAML file are shown below. Note that this YAML file targets
 
 - name: Start Azurite services in the background
   run: 'azurite &'
+  shell: bash
 ```
 
 - And finally, run the tests:
