@@ -93,7 +93,6 @@ The first method checks that the header exists and has a specific value; the sec
 testRunner
     .AddMockResponse(                   // No request matcher name
         MockRequestMatcher.Create()
-        .UsingPost()
         .WithHeader("UserAgent", "LogicAppWorkflow")
         .WithHeader("Expect", "application/json")
         .WithHeader("Accept")
@@ -117,7 +116,7 @@ This example configures a Request Matcher to check for JSON content where the `m
 
 ```c#
 testRunner
-    .AddMockResponse("Content-SpaceX",
+    .AddMockResponse("Content-AstonMartin",
         MockRequestMatcher.Create()
         .WithContentAsJson((requestContent) => { return (string)requestContent.SelectToken("manufacturer") == "Aston Martin"; }))
     .RespondWith(
@@ -178,13 +177,13 @@ This table summarises all of the criteria that can be configured for a Request M
 | Method | `UsingPut()` | Uses the HTTP PUT method. |
 | Method | `UsingPatch()` | Uses the HTTP PATCH method. |
 | Method | `UsingDelete()` | Uses the HTTP DELETE method. |
-| Method | `UsingMethod(params HttpMethod[] methods)` | Uses a HTTP method defined in `methods`. |
+| Method | `UsingMethod(params HttpMethod[] methods)` | Uses one of the HTTP methods defined in `methods`. |
 | Method | `UsingAnyMethod()` | Uses any HTTP method. <br /><br /> Matching any method is the default behaviour for a Request Matcher. This method is only used to provide clarity of intent. |
 | Absolute Path | `WithPath(PathMatchType matchType, params string[] paths)` | Has a path that matches one of the paths defined in `paths`. <br /><br /> The `matchType` parameter defines the type of match, either `Exact`, `Contains` or `EndsWith`. |
 | Header | `WithHeader(string name)` | Includes a header matching `name`. The value of the header is not checked. |
 | Header | `WithHeader(string name, string value)` | Includes a header matching `name` and with a value matching `value`. |
-| Query Parameter | `WithQueryParam(string name)` | Has a path that includes a query parameter matching `name`. The value of the parameter is not checked. |
-| Query Parameter | `WithQueryParam(string name, string value)` | Has a path that includes a query parameter matching `name` and with a value matching `value`. |
+| Query Parameter | `WithQueryParam(string name)` | Has a query parameter matching `name`. The value of the parameter is not checked. |
+| Query Parameter | `WithQueryParam(string name, string value)` | Has a query parameter matching `name` and with a value matching `value`. |
 | Content Type | `WithContentType(params string[] contentTypes)` | Includes a `Content-Type` header that matches one of the types defined in `contentTypes`. |
 | Content | `WithContentAsString(Func<string, bool> requestContentMatch)` | Has string content that matches the logic implemented in the `requestContentMatch` delegate function. <br /><br /> The delegate function must return a boolean value. |
 | Content | `WithContentAsJson(Func<string, bool> requestContentMatch)` | Has JSON content that matches the logic implemented in the `requestContentMatch` delegate function. <br /><br /> The delegate function must return a boolean value. |
@@ -375,7 +374,7 @@ This table summarises all of the configurations for a Response Builder.
 
 ## Logging of the Request Matching Process
 
-The testing framework supports detailed logging for Request Matchers and Response Builders. This makes it easier to debug tests, for example to understand why the expected response is not being created for a request. 
+The testing framework supports logging of the evaluation of Request Matchers and Response Builders. This makes it easier to debug tests, for example to understand why the expected response is not being created for a request.
 
 The request matching logs are disabled by default and can be enabled by adding the `logging.writeMockRequestMatchingLogs` option to the `testConfiguration.json` file with a value of `true`:
 
@@ -418,7 +417,7 @@ In this example, the first request is matched by the first Request Matcher and t
 
 ## Exception Handling
 
-If the evaluation of a request by a Request Matcher fails, or the execution of a Response Builder fails, or the execution of a delegate function fails, the exception will be recorded in the log when [logging of the request matching process](#logging-of-the-request-matching-process) is enabled.
+If the evaluation of a request by a Request Matcher fails, or the execution of a Response Builder fails, the exception will be recorded in the log when [logging of the request matching process](#logging-of-the-request-matching-process) is enabled.
 
 This example shows the log when the `WithContentAsJson(string resourceName, Assembly containingAssembly)` method has not been configured correctly:
 
@@ -435,7 +434,7 @@ When an exception occurs, a HTTP 500 (Internal Server Error) is returned to the 
 
 ## Known Limitations :warning:
 
-If you configure a Request Matcher using `WithContentAsJson()` and also configure a delegate function that reads the request content as JSON (using `request.Content.ReadAsAsync<JToken>().Result`), the delegate function will fail with a `Object reference not set to an instance of an object` error.
+If you configure a Request Matcher using `WithContentAsJson()` and also configure a delegate function that reads the request content as JSON (using `request.Content.ReadAsAsync<JToken>().Result`), the delegate function will fail with an `Object reference not set to an instance of an object` error.
 
 Enable [logging](#logging-of-the-request-matching-process) to see this error in the delegate function:
 
