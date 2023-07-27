@@ -24,7 +24,7 @@ An instance of `ITestRunner` should only be used for a single test.
 The next step is to configure the responses for the requests that are sent to the mock HTTP server. There are two ways to do this:
 
 - Configure Request Matchers and Response Builders using a fluent API
-- Configure a delegate function that creates the required responses, based on the HTTP request
+- Configure a delegate function that creates the responses, based on the HTTP request
 
 A test case can use either of these methods, or both. If both methods are used, the testing framework will firstly evaluate the Request Matchers configured using the fluent API. If a request is not matched, the delegate function is called. If a request is matched, the corresponding fluent Response Builder is used and the delegate function is not called.
 
@@ -62,14 +62,14 @@ testRunner.AddApiMocks = (request) =>
 };
 ```
 
-The HTTP request is passed to the delegate function as a parameter of type [HttpRequestMessage](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httprequestmessage). You can use any of the request properties to match the request with a response, for example `request.RequestUri.AbsolutePath` to match based on the request URI.
+The HTTP request is passed to the delegate function as a parameter of type [`HttpRequestMessage`](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httprequestmessage). You can use any of the request properties to match the request with a response, for example `request.RequestUri.AbsolutePath` to match based on the request URI.
 
 The `ContentHelper` class is part of the testing framework and contains methods that are useful when creating HTTP content (JSON, XML and plain text) for the mocked responses.
 
 
 ## Creating Call-Back URLs
 
-You may have a workflow which receives a message that contains a callback URL and the workflow then makes a request using the callback URL. For example, a workflow may be triggered by an event notification, and the workflow uses the callback URL in the notification to read the details of the changed object.
+You may have a workflow which receives a message that contains a callback URL and the workflow then makes a HTTP request using the callback URL. For example, a workflow may be triggered by an event notification, and the workflow uses the callback URL in the notification to read the details of the changed object.
 
 The callback URL must be a URL pointing at the mock HTTP server, otherwise the test framework cannot "see" the request (because it will be sent somewhere else). To implement the test correctly, the base URL and port in the callback URL must refer to the mock HTTP server. You can get the URL for the mock HTTP server using the `WorkflowTestBase.MockTestWorkflowHostUri` property.
 
