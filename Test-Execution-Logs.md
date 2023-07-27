@@ -2,7 +2,7 @@ The testing framework writes information to the test log so that the test author
 
 The test execution log includes:
 
-- Description of how the framework is updating the workflow, settings and connection files to enable isolated testing (see sections below for more details)
+- Description of how the framework is [updating the workflow, settings and connection files](Handling-Workflow-Dependencies) to enable isolated testing
 - Functions runtime start-up logs
 - Functions runtime workflow execution logs
 - Summary of the requests that were received by the mock HTTP server that is managed by the testing framework
