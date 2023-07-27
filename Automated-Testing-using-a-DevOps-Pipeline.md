@@ -1,11 +1,11 @@
 Unit tests written using LogicAppUnit can be run as part of a DevOps pipeline, just like any other tests that you might write for C# or other languages. The easiest way to run tests is to use the `dotnet test` command.
 
-The following sections show example pipeline definitins for GitHub Actions and Azure DevOps pipelines.
+The following sections show example pipeline definitions for [GitHub Actions](https://docs.github.com/en/actions) and [Azure DevOps pipelines](https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/pipelines-get-started).
 
 
 ## GitHub Actions
 
-The LogicAppUnit testing framework in GitHub includes an action that builds the code and runs a set of unit tests. The action YAML file is stored in the code repo: `.github/workflows/build.yml`.
+The key parts of the DevOps pipeline YAML file are shown below. This YAML file targets Windows, Linux (Ubuntu) and macOS platforms.
 
 The key parts of the YAML file are shown below.
 
@@ -39,6 +39,11 @@ The key parts of the YAML file are shown below.
 - name: Install Functions Core tools
   run: 'npm install -g azure-functions-core-tools@4 --unsafe-perm true'
 
+- name: Set Functions Core tools path (Windows only)
+  if: matrix.os == 'windows-latest'
+  run: 'setx /m Path "C:\npm\prefix\node_modules\azure-functions-core-tools\bin;%Path%"'
+  shell: cmd
+
 - name: Install Azurite
   run: 'npm install -g azurite@3.24.0'
 
@@ -57,7 +62,7 @@ The key parts of the YAML file are shown below.
 
 # Azure DevOps pipelines
 
-The key parts of the DevOps pipeline YAML file are shown below. Note that this YAML file targets a Windows build agent.
+The key parts of the DevOps pipeline YAML file are shown below. This YAML file targets Windows, Linux (Ubuntu) and macOS platforms.
 
 - Install the .NET 6.0 SDK:
 
@@ -96,11 +101,10 @@ The key parts of the DevOps pipeline YAML file are shown below. Note that this Y
   inputs:
     versionSpec: '18.x'
 
-- task: Npm@1
-  displayName: 'Install Azure Functions core tools'
+- task: FuncToolsInstaller@0
+  displayName: 'Install Functions core tools'
   inputs:
-    command: 'custom'
-    customCommand: 'install -g azure-functions-core-tools@4 --unsafe-perm true'
+    version: 'latest'
 
 - task: Npm@1
   displayName: 'Install Azurite'
@@ -109,9 +113,16 @@ The key parts of the DevOps pipeline YAML file are shown below. Note that this Y
     customCommand: 'install -g azurite@3.24.0'
 
 - task: CmdLine@2
-  displayName: 'Start Azurite services in the background'
+  displayName: 'Start Azurite services (not Windows)'
+  condition: and(succeeded(), ne(variables.matrixName, 'Windows'))
   inputs:
-    script: start /b azurite --silent
+    script: 'azurite &'
+
+- task: CmdLine@2
+  displayName: 'Start Azurite services (Windows)'
+  condition: and(succeeded(), eq(variables.matrixName, 'Windows'))
+  inputs:
+    script: 'start /b azurite'
 ```
 
 - And finally, run the tests:
