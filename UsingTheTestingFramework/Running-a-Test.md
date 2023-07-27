@@ -4,6 +4,8 @@ The `TestRunner.TriggerWorkflow()` method is used to run a test. The method crea
 HttpResponseMessage workflowResponse = testRunner.TriggerWorkflow(FunctionToGetTriggerContent(), HttpMethod.Post);
 ```
 
+> The testing framework will [automatically replace a non-HTTP trigger with a HTTP trigger](Workflow-Triggers) so that the workflow can be started using a HTTP request.
+
 The `TriggerWorkflow()` method will complete when the workflow execution has completed.
 
 There are a few overloads of the `TriggerWorkflow()` method that allow you to set the following:
@@ -24,7 +26,7 @@ The example shows a trigger with the name of `manual`, but the testing framework
 
 ## Test Behaviour when Triggering a Workflow
 
-The behaviour of the `TestRunner.TriggerWorkflow()` method, and the response from the method, depends on the workflow definition and the configuration of Asynchronous Response Processing, as follows:
+The behaviour of the `TestRunner.TriggerWorkflow()` method, and the response from the method, depends on the workflow definition and the configuration of [Asynchronous Response Processing](#enabling-asynchronous-response-processing), as follows:
 
 | Workflow Scenario | Async Response Processing enabled? | `TriggerWorkflow()` response | Notes |
 |:------------------|:-----------------------------------|:-----------------------------|:------|
@@ -32,7 +34,7 @@ The behaviour of the `TestRunner.TriggerWorkflow()` method, and the response fro
 | HTTP Trigger and an asynchronous `Response` action | yes | The response created by the asynchronous `Response` action | The testing framework automatically receives the synchronous HTTP 202 (Accepted) response from the HTTP trigger and uses the callback URL (as defined in the `Location` header) to poll the workflow for the asynchronous response. It is this asynchronous response that is returned.
 | HTTP Trigger and an asynchronous `Response` action | no | The automatic response created by the HTTP trigger | The testing framework automatically receives the synchronous HTTP 202 (Accepted) response from the HTTP trigger and it is this response that is returned. The callback is ignored.
 | HTTP Trigger and no `Response` action | n/a | The automatic response created by the HTTP trigger | The testing framework receives a synchronous HTTP 202 (Accepted) response from the HTTP trigger and it is this response that is returned.
-| A non-HTTP trigger | n/a | The automatic response created by the HTTP trigger that replaces the non-HTTP trigger | The testing framework replaces all non-HTTP triggers with HTTP triggers, but a matching `Response` action is not added to the workflow definition. <br /><br />  As above, the framework receives a synchronous HTTP 202 (Accepted) response from the HTTP trigger and it is this response that is returned.
+| A non-HTTP trigger | n/a | The automatic response created by the HTTP trigger that replaces the non-HTTP trigger | The testing framework [replaces a non-HTTP trigger with a HTTP trigger](Workflow-Triggers), but a matching `Response` action is not added to the workflow definition. <br /><br />  As above, the framework receives a synchronous HTTP 202 (Accepted) response from the HTTP trigger and it is this response that is returned.
 
 In all scenarios the `TriggerWorkflow()` method will only complete when the workflow execution has completed. If the `Response` action is followed by other actions, the `TriggerWorkflow()` method will complete only when the other actions have completed (or been skipped). The  `TriggerWorkflow()` method will wait for the workflow completion up to a maximum period of time, as defined (in seconds) by the `runner.maxWorkflowExecutionDuration` configuration option in `testConfiguration.json`. If this option is is not set, the default period of time is 300 seconds, or 5 minutes.
 
