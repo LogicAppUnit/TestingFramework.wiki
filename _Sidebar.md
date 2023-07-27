@@ -1,8 +1,9 @@
 # Contents
 * [[Home]]
 * [[Using the Testing Framework]]
+  * [[Setting up a Test]]
   * [[Running a Test]]
-  * [[Checking (Asserting) the Workflow Run]]
+  * [[Checking the Workflow Run]]
 * [[Test Configuration]]
 * [[Azurite]]
 * [[Local Settings File]]
@@ -15,6 +16,7 @@
   * [[Actions that use a Managed API Connector]]
   * [[External URLs configured in the Settings file]]
   * [[Retry Policies]]
+* [[Fluent API]]
 * [[Automated testing using a DevOps pipeline]]
 * [[Summary of Test Configuration Options]]
 * [[Example Built-In Connector Mock Requests and Responses]]

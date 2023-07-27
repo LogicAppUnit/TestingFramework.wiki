@@ -1,5 +1,3 @@
-## Running a Test
-
 The `TestRunner.TriggerWorkflow()` method is used to run a test. The method creates a HTTP request for the workflow trigger and sends it to the workflow. This example uses HTTP POST but other HTTP methods can be used:
 
 ```c#
@@ -24,7 +22,7 @@ Workflow trigger:
 The example shows a trigger with the name of `manual`, but the testing framework makes no assumptions about the name of the trigger, it can be set to any valid value.
 
 
-### Test Behaviour when Triggering a Workflow
+## Test Behaviour when Triggering a Workflow
 
 The behaviour of the `TestRunner.TriggerWorkflow()` method, and the response from the method, depends on the workflow definition and the configuration of Asynchronous Response Processing, as follows:
 
@@ -36,10 +34,10 @@ The behaviour of the `TestRunner.TriggerWorkflow()` method, and the response fro
 | HTTP Trigger and no `Response` action | n/a | The automatic response created by the HTTP trigger | The testing framework receives a synchronous HTTP 202 (Accepted) response from the HTTP trigger and it is this response that is returned.
 | A non-HTTP trigger | n/a | The automatic response created by the HTTP trigger that replaces the non-HTTP trigger | The testing framework replaces all non-HTTP triggers with HTTP triggers, but a matching `Response` action is not added to the workflow definition. <br /><br />  As above, the framework receives a synchronous HTTP 202 (Accepted) response from the HTTP trigger and it is this response that is returned.
 
-In all scenarios the `TriggerWorkflow()` method will complete when the workflow execution has completed. If the `Response` action is followed by other actions, the `TriggerWorkflow()` method will complete only when the other actions have completed (or been skipped).
+In all scenarios the `TriggerWorkflow()` method will only complete when the workflow execution has completed. If the `Response` action is followed by other actions, the `TriggerWorkflow()` method will complete only when the other actions have completed (or been skipped). The  `TriggerWorkflow()` method will wait for the workflow completion up to a maximum period of time, as defined (in seconds) by the `runner.maxWorkflowExecutionDuration` configuration option in `testConfiguration.json`. If this option is is not set, the default period of time is 300 seconds, or 5 minutes.
 
 
-### Enabling Asynchronous Response Processing
+## Enabling Asynchronous Response Processing
 
 Asynchronous Response Processing for a test case is <u>disabled</u> by default. It is enabled by calling the `TestRunner.WaitForAsynchronousResponse()` method:
 

@@ -8,6 +8,8 @@ The `testConfiguration.json` file is used to configure the test setup and execut
 | azurite.queueServicePort | Yes | 0 -> 65535 | Port number of the Azurite Queue service, if different from the default port 10001. |
 | azurite.tableServicePort | Yes | 0 -> 65535 | Port number of the Azurite Table service, if different from the default port 10002. |
 | logging.writeFunctionRuntineStartupLogs | Yes | `true` <br /> `false` | `true` if the start-up logs are to be included in the test execution logs, otherwise `false`. Default is `false`. |
+| logging.writeMockRequestMatchingLogs  | Yes | `true` <br /> `false` | `true` if the request matching evaluation for the fluent API is to be included in the test execution logs, otherwise `false`. Default is `false`. |
+| runner.maxWorkflowExecutionDuration | Yes | 0 -> 65535 | Maximum execution time (in seconds) for a workflow. Default is 300 seconds, or 5 minutes. |
 | workflow.externalApiUrlsToMock | Yes | List of host names | List of host names that are to be replaced in the settings file with the URL of the mock HTTP server. |
-| workflow.builtInConnectorsToMock | Yes | List of connector names | List of built-in connector names where actions using these connectors are to be replaced with HTTP actions pointing at the mock HTTP server. |
+| workflow.builtInConnectorsToMock | Yes | List of valid connector names | List of built-in connector names where actions using these connectors are to be replaced with HTTP actions pointing at the mock HTTP server. |
 | workflow.autoConfigureWithStatelessRunHistory | Yes | `true` <br /> `false` | `true` if the testing framework automatically sets the `Workflows.<workflow name>.OperationOptions` setting to `WithStatelessRunHistory` for stateless workflows, otherwise `false`. Default is `true`. |

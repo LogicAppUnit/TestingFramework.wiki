@@ -1,3 +1,11 @@
+<!--TOC-->
+  - [Repeating Actions](#repeating-actions)
+  - [Checking Action Input and Output Messages](#checking-action-input-and-output-messages)
+  - [Checking HTTP requests in the Mock Server](#checking-http-requests-in-the-mock-server)
+  - [Checking Tracked Properties](#checking-tracked-properties)
+<!--/TOC-->
+
+
 You can check (assert) the workflow run status using the `TestRunner.WorkflowRunStatus` property:
 
 ```c#
@@ -41,7 +49,7 @@ Assert.AreEqual("expected-tracking-id", testRunner.WorkflowClientTrackingId);
 ```
 
 
-### Repeating Actions
+## Repeating Actions
 
 The testing framework supports the checking of actions that run inside a loop, for example an `Until` loop or a `ForEach` loop. 
 
@@ -67,7 +75,7 @@ Assert.AreEqual(5, testRunner.GetWorkflowActionRepetitionCount("Call_Service"));
 ```
 
 
-### Checking Action Input and Output Messages
+## Checking Action Input and Output Messages
 
 You can check the input and output messages for an action using the `TestRunner.GetWorkflowActionInput(string actionName)` and `TestRunner.GetWorkflowActionOutput(string actionName)` methods, passing the action name as the parameter:
 
@@ -96,7 +104,7 @@ Assert.AreEqual(composeCustomerRequestOutput["data"]["address"]["line1"].Value<s
 ```
 
 
-### Checking HTTP requests in the Mock Server
+## Checking HTTP requests in the Mock Server
 
 You can also check the requests sent to the mock HTTP server, using the `TestRunner.MockRequests` property which returns a `List<MockRequest>`:
 
@@ -118,7 +126,7 @@ The `ContentHelper.FormatJson()` method is part of the testing framework and for
 The input message for a HTTP action should match the request message that is recorded by the mock HTTP server and the same applies to the action's output message and the response that is created by the mock HTTP server. The testing framework lets you use either or both of these approaches for your test cases.
 
 
-### Checking Tracked Properties
+## Checking Tracked Properties
 
 You can check the tracked properties for an action using the `TestRunner.GetWorkflowActionTrackedProperties(string actionName)` method, passing the action name as the parameter:
 
