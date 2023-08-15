@@ -1,4 +1,4 @@
-This is an example of JSON request and response message content for a mocked Storage Account `Upload Blob` action.
+This is an example of JSON request and response message content for a mocked Storage Account Upload Blob action.
 
 ## Request
 
@@ -29,64 +29,58 @@ The name of the blob container is located in the `containerName` field and the n
 
 ## Successful Response
 
-This response indicates that the upload was successful:
+This response can be used when the upload was successful:
 
 ```json
 {
-    "statusCode": "OK",
-    "body": {
-        "properties": {
-            "appendBlobCommittedBlockCount": 0,
-            "blobTierInferred": true,
-            "blobTierLastModifiedTime": "2023-06-02T15:46:18+00:00",
-            "blobType": "Block",
-            "contentMD5": "dVrygBeGvgzwZOzwr+HH3A==",
-            "contentType": "text/plain; charset=utf-8",
-            "created": "2023-06-02T15:46:18+00:00",
-            "creationTime": "2023-06-02T15:46:18+00:00",
-            "eTag": "\"0x8DB63808180D351\"",
-            "isIncrementalCopy": false,
-            "isServerEncrypted": true,
-            "lastModified": "2023-06-02T15:46:18+00:00",
-            "leaseDuration": "Infinite",
-            "leaseState": "Available",
-            "leaseStatus": "Unlocked",
-            "length": 23,
-            "pageBlobSequenceNumber": 0,
-            "premiumPageBlobTier": "Hot",
-            "standardBlobTier": "Hot"
-        },
-        "metadata": {}
-    }
+  "properties": {
+    "appendBlobCommittedBlockCount": 0,
+    "blobTierInferred": true,
+    "blobTierLastModifiedTime": "2023-06-02T15:46:18+00:00",
+    "blobType": "Block",
+    "contentMD5": "dVrygBeGvgzwZOzwr+HH3A==",
+    "contentType": "text/plain; charset=utf-8",
+    "created": "2023-06-02T15:46:18+00:00",
+    "creationTime": "2023-06-02T15:46:18+00:00",
+    "eTag": "\"0x8DB63808180D351\"",
+    "isIncrementalCopy": false,
+    "isServerEncrypted": true,
+    "lastModified": "2023-06-02T15:46:18+00:00",
+    "leaseDuration": "Infinite",
+    "leaseState": "Available",
+    "leaseStatus": "Unlocked",
+    "length": 23,
+    "pageBlobSequenceNumber": 0,
+    "premiumPageBlobTier": "Hot",
+    "standardBlobTier": "Hot"
+  },
+  "metadata": {}
 }
 ```
 
-The properties of the blob are included in the response.
+The test case should respond with a HTTP 200 (OK) status code.
 
 
 ## Failed Response
 
-This response indicates that the upload failed because a blob with the same name already exists in the container:
+This response can be used when the upload failed because a blob with the same name already exists in the container:
 
 ```json
 {
-  "statusCode": "BadRequest",
-  "body": {
-    "code": "ServiceProviderActionFailed",
-    "message": "The service provider action failed with error code 'BadRequest' and error message 'The specified blob named 'thisIsMyBlob' in container 'thisIsMyContainer' already exists.'."
-  }
+  "code": "ServiceProviderActionFailed",
+  "message": "The service provider action failed with error code 'BadRequest' and error message 'The specified blob named 'thisIsMyBlob' in container 'thisIsMyContainer' already exists.'."
 }
 ```
 
-This response indicates that the blob content is missing in the request:
+The test case should respond with a HTTP 400 (Bad Request) status code.
+
+This response can be used when the blob content is missing in the request:
 
 ```json
 {
-    "statusCode": "BadRequest",
-    "body": {
-        "code": "ServiceProviderActionFailed",
-        "message": "The service provider action failed with error code 'ServiceOperationRequiredParameterMissing' and error message 'The required parameter 'content' for the service provider '/serviceProviders/AzureBlob' operation 'uploadBlob' is missing.'."
-    }
+  "code": "ServiceProviderActionFailed",
+  "message": "The service provider action failed with error code 'ServiceOperationRequiredParameterMissing' and error message 'The required parameter 'content' for the service provider '/serviceProviders/AzureBlob' operation 'uploadBlob' is missing.'."
 }
 ```
 
+The test case should respond with a HTTP 400 (Bad Request) status code.

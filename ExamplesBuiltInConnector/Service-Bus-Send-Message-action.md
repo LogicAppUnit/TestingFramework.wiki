@@ -1,4 +1,4 @@
-This is an example of JSON request message content for a mocked Service Bus `Send Message` action. No response content is expected.
+This is an example of JSON request message content for a mocked Service Bus Send Message action.
 
 ## Request
 
@@ -30,3 +30,8 @@ The name of the topic or queue is located in the `entityName` field. The content
   }
 }
 ```
+
+## Successful Response
+
+The test case should respond with a HTTP 200 (OK) status code. The action does not generate any response content.
+
