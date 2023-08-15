@@ -1,4 +1,4 @@
-This is an example of JSON request and response message content for a mocked SQL `Execute Query` action.
+This is an example of JSON request and response message content for a mocked SQL Execute Query action.
 
 ## Request
 
@@ -30,44 +30,42 @@ This request executes a SQL statement, passing a Job Title as a parameter:
 This response indicates that the query was successful and no records are returned:
 
 ```json
-{
-    "statusCode": "OK",
-    "body": []
-}
+[]
 ```
+
+The test case should respond with a HTTP 200 (OK) status code.
 
 This response indicates that the query was successful and three records are returned:
 
 ```json
-{
-    "statusCode": "OK",
-    "body": [
-        [
-            {
-                "Id": "12345",
-                "FirstName": "David",
-                "LastName": "Smith",
-                "DateOfBirth": "1980-03-23",
-                "JobTitle": "Footballer"
-            },
-            {
-                "Id": "12602",
-                "FirstName": "Simon",
-                "LastName": "Jones",
-                "DateOfBirth": "19870-12-01",
-                "JobTitle": "Footballer"
-            },
-            {
-                "Id": "16934",
-                "FirstName": "Johnny",
-                "LastName": "Baker",
-                "DateOfBirth": "1992-01-31",
-                "JobTitle": "Footballer"
-            }
-        ]
+[
+    [
+        {
+            "Id": "12345",
+            "FirstName": "David",
+            "LastName": "Smith",
+            "DateOfBirth": "1997-03-23",
+            "JobTitle": "Footballer"
+        },
+        {
+            "Id": "12602",
+            "FirstName": "Simon",
+            "LastName": "Jones",
+            "DateOfBirth": "1993-12-01",
+            "JobTitle": "Footballer"
+        },
+        {
+            "Id": "16934",
+            "FirstName": "Johnny",
+            "LastName": "Baker",
+            "DateOfBirth": "1992-01-31",
+            "JobTitle": "Footballer"
+        }
     ]
-}
+]
 ```
+
+The test case should respond with a HTTP 200 (OK) status code.
 
 
 ## Failed Response
@@ -76,11 +74,9 @@ This response indicates that the workflow could not authenticate with the SQL da
 
 ```json
 {
-    "statusCode": "Unauthorized",
-    "body": {
-        "code": "ServiceProviderActionFailed",
-        "message": "The service provider action failed with error code 'ServiceOperationFailed' and error message 'Login failed for user 'myusername'.'."
-    }
+    "code": "ServiceProviderActionFailed",
+    "message": "The service provider action failed with error code 'ServiceOperationFailed' and error message 'Login failed for user 'myusername'.'."
 }
 ```
 
+The test case should respond with a HTTP 401 (Unauthorized) status code.

@@ -1,8 +1,8 @@
-This is an example of JSON request and response message content for a mocked SMTP `Send Email` action.
+This is an example of JSON request and response message content for a mocked SMTP Send Email action.
 
 ## Request
 
-The exact fields will depend on how the `Send Email` action is configured in the workflow definition.
+The exact fields will depend on how the action is configured in the workflow definition.
 
 ```json
 {
@@ -17,11 +17,4 @@ The exact fields will depend on how the `Send Email` action is configured in the
 
 ## Successful Response
 
-This response indicates that the email was sent successfully:
-
-```json
-{
-    "statusCode": "OK",
-    "body": null
-}
-```
+The test case should respond with a HTTP 200 (OK) status code. The action does not generate any response content.
