@@ -3,6 +3,7 @@
   - [Checking Action Input and Output Messages](#checking-action-input-and-output-messages)
   - [Checking HTTP requests in the Mock Server](#checking-http-requests-in-the-mock-server)
   - [Checking Tracked Properties](#checking-tracked-properties)
+  - [Checking Terminated Workflows](#checking-terminated-workflows)
 <!--/TOC-->
 
 
@@ -146,3 +147,27 @@ Dictionary<string, string> trackedProps = testRunner.GetWorkflowActionTrackedPro
 ```
 
 > Stateless workflows do not record the tracked properties in the workflow run history, even when the run history is enabled using the `OperationOptions` setting. Therefore the `GetWorkflowActionTrackedProperties()` method will always return `null` for actions in a stateless workflow.
+
+
+## Checking Terminated Workflows
+
+The workflow [Terminate](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-workflow-actions-triggers#terminate-action) action is used to stop the run for a workflow instance, cancelling any actions that are in progress and skipping any remaining actions. The workflow action is configured with a status (`Failed`, `Cancelled` or `Succeeded`) and an error code and message when the status is `Failed`.
+
+You can check if a workflow was terminated using the the `TestRunner.WorkflowWasTerminated` property. This will return `true` if the workflow run was stopped because of a Terminate action. In all other cases it will return `false`.
+
+```c#
+// Check if the workflow was terminated
+Assert.IsTrue(testRunner.WorkflowWasTerminated);
+```
+
+If a workflow was terminated with a `Failed` status, you can check the termination error code and message using the `TestRunner.WorkflowTerminationCode` and `TestRunner.WorkflowTerminationMessage` properties:
+
+```c#
+// Check termination error code and message
+Assert.AreEqual((int)HttpStatusCode.InternalServerError, testRunner.WorkflowTerminationCode);
+Assert.AreEqual("Language Code 'xx-GB' is not valid", testRunner.WorkflowTerminationMessage);
+```
+
+If the workflow was not terminated, or terminated with a status of `Cancelled` or `Succeeded`, these two properties will return `null`.
+
+> If a workflow uses a HTTP trigger and includes a HTTP Response action, and the workflow is terminated **before** the HTTP response action, the workflow response status code will be HTTP 502 (Bad Gateway). This is because the Terminate action will stop the workflow run and the HTTP Response action will never be called, resulting in no HTTP response being returned to the caller - which in this instance is the test case.

@@ -349,6 +349,7 @@ This table summarises all of the configurations for a Response Builder.
 | Builder type | Method name | Sets the HTTP response... |
 |:-------------|:------------|:--------------------------|
 | Status code | `WithSuccess()` | Status code to 200 (OK). |
+| Status code | `WithAccepted()` | Status code to 202 (Accepted). |
 | Status code | `WithNoContent()` | Status code to 204 (No Content). |
 | Status code | `WithUnauthorized()` | Status code to 401 (Unauthorized). |
 | Status code | `WithNotFound()` | Status code to 404 (Not Found). |

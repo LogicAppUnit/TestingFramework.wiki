@@ -16,6 +16,7 @@ The framework includes these high-level capabilities:
 - Remove external service dependencies for [managed API connectors](Actions-that-use-a-Managed-API-Connector) by automatically re-configuring managed API connections to use a mock HTTP server that is managed by the framework.
 - Remove dependencies on [invoked workflows](Invoke-Workflow-Actions) by replacing the Invoke Workflow actions with HTTP actions and a mock HTTP server that is managed by the framework.
 - Remove all [retry policies](Retry-Policies) to ensure that tests exercising failure scenarios do not take a long time to execute.
+- Remove [chunking configuration](HTTP-Actions-and-Chunking) for HTTP actions.
 - A [fluent API](Fluent-API) to configure request matching and the creation of responses for the mock HTTP server.
 - Detailed [test execution logging](Test-Execution-Logs) to help with workflow test authoring and debugging.
 - Programmatic access to the [workflow run history](Checking-the-Workflow-Run) to enable assertion of workflow run status, response status, action status, input and output messages and more. This includes support for action repetitions inside a loop.

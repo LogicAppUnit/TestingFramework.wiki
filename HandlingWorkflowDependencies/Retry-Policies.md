@@ -36,9 +36,9 @@ The testing framework will replace the existing retry policy with a new policy o
 }
 ```
 
-The test execution log will include logging to show what actions have been updated:
+The test execution log will include logging to show which actions have been updated:
 
-```
+```txt
 Updating workflow HTTP actions to remove any existing Retry policies and replace with a 'none' policy:
     Get_Record
 ```

@@ -16,6 +16,7 @@
   * [[Actions that use a Managed API Connector]]
   * [[External URLs configured in the Settings file]]
   * [[Retry Policies]]
+  * [[HTTP Actions and Chunking]]
 * [[Fluent API]]
 * [[Automated testing using a DevOps pipeline]]
 * [[Summary of Test Configuration Options]]

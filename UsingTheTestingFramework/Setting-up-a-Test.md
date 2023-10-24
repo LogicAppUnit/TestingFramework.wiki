@@ -28,7 +28,9 @@ The next step is to configure the responses for the requests that are sent to th
 
 A test case can use either of these methods, or both. If both methods are used, the testing framework will firstly evaluate the Request Matchers configured using the fluent API. If a request is not matched, the delegate function is called. If a request is matched, the corresponding fluent Response Builder is used and the delegate function is not called.
 
-The preferred method for configuring responses is the fluent API because creating request matchers and configuring responses using the fluent API is more intuitive and structured than writing a delegate function. Future versions of LogicAppUnit will include additional request matching functionality that will only be available using the fluent API. However, there may be scenarios when you need the flexability of writing a delegate function and this is why the testing framework supports both methods in a test case.
+If a request is not matched using the fluent API and the delegate function returns `null`, a default HTTP response is created by the testing framework. The default response has no content and a HTTP status code that is configured using the `runner.defaultHttpResponseStatusCode` option in the `testConfiguration.json` file. If the `runner.defaultHttpResponseStatusCode` option is not set in the `testConfiguration.json` file, the default status code is HTTP 200 (OK).
+
+> The preferred method for configuring responses is the fluent API because creating request matchers and configuring responses using the fluent API is more intuitive and structured than writing a delegate function. Future versions of LogicAppUnit will include additional request matching functionality that will only be available using the fluent API. However, there may be scenarios when you need the flexability of writing a delegate function and this is why the testing framework supports both methods in a test case.
 
 
 ### Fluent API
@@ -38,7 +40,7 @@ Configuration of Request Matchers and Response Builders using the Fluent API is 
 
 ### Delegate Function
 
-The delgate function is configured using the `TestRunner.AddApiMocks()` property. The delegate function must return an instance of [`HttpResponseMessage`](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpresponsemessage). This example mocks the responses for workflow actions that connect to SQL Server and Service Bus:
+The delgate function is configured using the `TestRunner.AddApiMocks()` property. The delegate function must return an instance of [`HttpResponseMessage`](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpresponsemessage), or `null`. This example mocks the responses for workflow actions that connect to SQL Server and Service Bus:
 
 ```c#
 // Mock the SQL and Service Bus actions and customize responses
