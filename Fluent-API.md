@@ -25,9 +25,16 @@ A good way to understand how to use the fluent API is to look at the tests for t
 
 The fluent API allows you to configure a [Request Matcher](#configuring-request-matchers) and a corresponding [Response Builder](#configuring-response-builders). A Request Matcher is used to evaluate a HTTP request against a set of criteria and if the criteria match, the Response Builder is used to create the HTTP response that is returned to the workflow being tested.
 
-There is a one-to-one relationship between a Request Matcher and a Response Builder and any number of Request Matchers and Response Builders can be configured for a single test.
+There is a one-to-one relationship between a Request Matcher and a Response Builder and any number of Request Matchers and Response Builders can be configured.
 
-Request Matchers are configured using the `ITestRunner.AddMockResponse()` method. A Response Builder is configured for a Request Matcher using the `IMockResponse.RespondWith()` method. This is an example of a simple Request Matcher and Response Builder:
+Request Matchers can be configured in two places:
+
+- In a test case using the `ITestRunner.AddMockResponse()` method.
+- In a test class Initialization method using the `WorkflowTestBase.AddMockResponse()` method. <br /> This is useful when you have many test cases in a test class and the you want to configure the same Request Matcher for all tests in the class. In this case, just define the Request Matcher once, in the test class Initialization method.
+
+Request Matchers that are configured in a test method have a higher priority than those configured in the test class. All Fluent Request Matchers have a higher priority than a [delegate function](Setting-up-a-Test#delegate-function) configured in the test case.
+
+A Response Builder is configured for a Request Matcher using the `IMockResponse.RespondWith()` method. This is an example of a simple Request Matcher and Response Builder:
 
 ```c#
 testRunner

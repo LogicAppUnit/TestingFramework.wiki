@@ -1,5 +1,6 @@
 <!--TOC-->
   - [Configure Mocked Responses](#configure-mocked-responses)
+    - [Order of Evaluation](#order-of-evaluation)
     - [Fluent API](#fluent-api)
     - [Delegate Function](#delegate-function)
   - [Creating Call-Back URLs](#creating-call-back-urls)
@@ -33,6 +34,22 @@ If a request is not matched using the fluent API and the delegate function retur
 > The preferred method for configuring responses is the fluent API because creating request matchers and configuring responses using the fluent API is more intuitive and structured than writing a delegate function. Future versions of LogicAppUnit will include additional request matching functionality that will only be available using the fluent API. However, there may be scenarios when you need the flexability of writing a delegate function and this is why the testing framework supports both methods in a test case.
 
 
+### Order of Evaluation
+
+Fluent Request Matchers can be configured in two places:
+
+- In a test case.
+- In a test class Initialization method.
+
+If you have many test cases in a test class and the you want to configure the same Fluent Request Matcher for all tests in the class, just define the Request Matcher once, in the test class Initialization method. It will then be used by all test cases in the test class.
+
+When a test case is run, the test runner evaluates Fluent Request Mstchers and the delgate function in this order (highest priority is first):
+
+1. Fluent Request Matchers configured in the test case.
+2. Fluent Request Matchers configured in the test class Initialization method.
+3. Delegate function configured in the test case.
+
+
 ### Fluent API
 
 Configuration of Request Matchers and Response Builders using the Fluent API is described in a [separate section](Fluent-API).
@@ -40,7 +57,7 @@ Configuration of Request Matchers and Response Builders using the Fluent API is 
 
 ### Delegate Function
 
-The delgate function is configured using the `TestRunner.AddApiMocks()` property. The delegate function must return an instance of [`HttpResponseMessage`](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpresponsemessage), or `null`. This example mocks the responses for workflow actions that connect to SQL Server and Service Bus:
+The delgate function is configured in a test case using the `TestRunner.AddApiMocks()` property. The delegate function must return an instance of [`HttpResponseMessage`](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpresponsemessage), or `null`. This example mocks the responses for workflow actions that connect to SQL Server and Service Bus:
 
 ```c#
 // Mock the SQL and Service Bus actions and customize responses
