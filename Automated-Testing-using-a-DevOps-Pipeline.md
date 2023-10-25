@@ -60,7 +60,7 @@ The key parts of the YAML file are shown below.
 ```
 
 
-# Azure DevOps pipelines
+## Azure DevOps pipelines
 
 The key parts of the DevOps pipeline YAML file are shown below. This YAML file targets Windows, Linux (Ubuntu) and macOS platforms.
 
