@@ -7,8 +7,6 @@ The following sections show example pipeline definitions for [GitHub Actions](ht
 
 The key parts of the DevOps pipeline YAML file are shown below. This YAML file targets Windows, Linux (Ubuntu) and macOS platforms.
 
-The key parts of the YAML file are shown below.
-
 - Install the .NET 6.0 SDK:
 
 ```yaml
@@ -45,7 +43,7 @@ The key parts of the YAML file are shown below.
   shell: cmd
 
 - name: Install Azurite
-  run: 'npm install -g azurite@3.24.0'
+  run: 'npm install -g azurite@3.28.0'
 
 - name: Start Azurite services in the background
   run: 'azurite &'
@@ -110,7 +108,7 @@ The key parts of the DevOps pipeline YAML file are shown below. This YAML file t
   displayName: 'Install Azurite'
   inputs:
     command: 'custom'
-    customCommand: 'install -g azurite@3.24.0'
+    customCommand: 'install -g azurite@3.28.0'
 
 - task: CmdLine@2
   displayName: 'Start Azurite services (not Windows)'

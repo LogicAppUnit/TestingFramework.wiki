@@ -41,7 +41,7 @@ Fluent Request Matchers can be configured in two places:
 - In a test case.
 - In a test class Initialization method.
 
-If you have many test cases in a test class and the you want to configure the same Fluent Request Matcher for all tests in the class, just define the Request Matcher once, in the test class Initialization method. It will then be used by all test cases in the test class.
+If you have many test cases in a test class and you want to configure some Fluent Request Matchers for all tests in the class, just define the Request Matchers once, in the test class Initialization method. They will then be used by all test cases in the test class.
 
 When a test case is run, the test runner evaluates Fluent Request Mstchers and the delgate function in this order (highest priority is first):
 
