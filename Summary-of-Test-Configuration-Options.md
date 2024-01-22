@@ -14,4 +14,6 @@ The `testConfiguration.json` file is used to configure the test setup and execut
 | workflow.externalApiUrlsToMock | Yes | List of host names | List of host names that are to be replaced in the settings file with the URL of the mock HTTP server. |
 | workflow.builtInConnectorsToMock | Yes | List of valid connector names | List of built-in connector names where actions using these connectors are to be replaced with HTTP actions pointing at the mock HTTP server. |
 | workflow.autoConfigureWithStatelessRunHistory | Yes | `true` <br /> `false` | `true` if the testing framework automatically sets the `Workflows.<workflow name>.OperationOptions` setting to `WithStatelessRunHistory` for stateless workflows, otherwise `false`. Default is `true`. |
+| workflow.removeHttpRetryConfiguration | Yes | `true` <br /> `false` | `true` if the retry policy in HTTP actions is to be replaced with a `none` policy, otherwise `false`. Default is `true`. |
 | workflow.removeHttpChunkingConfiguration | Yes | `true` <br /> `false` | `true` if the chunking configuration in HTTP actions is to be removed, otherwise `false`. Default is `true`. |
+| workflow.removeManagedApiConnectionRetryConfiguration | Yes | `true` <br /> `false` | `true` if the retry policy in actions using managed API connections is to be replaced with a `none` policy, otherwise `false`. Default is `true`. |
