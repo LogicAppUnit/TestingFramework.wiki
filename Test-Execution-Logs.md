@@ -13,11 +13,11 @@ The test execution log includes:
 
 The Functions runtime start-up logs can be verbose and are not usually needed when authoring or running tests, unless the test is failing because the Functions runtime is not starting up correctly.
 
-To reduce the volume of logging, the inclusion of the Functions runtime start-up logs is disabled by default. It can be enabled by adding the `logging.writeFunctionRuntineStartupLogs` option to the `testConfiguration.json` file with a value of `true`:
+To reduce the volume of logging, the inclusion of the Functions runtime start-up logs is disabled by default. It can be enabled by adding the `logging.writeFunctionRuntimeStartupLogs` option to the `testConfiguration.json` file with a value of `true`:
 
 ```json
 "logging": {
-  "writeFunctionRuntineStartupLogs": true
+  "writeFunctionRuntimeStartupLogs": true
 }
 ```
 

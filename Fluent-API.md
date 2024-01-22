@@ -8,6 +8,7 @@
     - [Criteria Evaluation Logic](#criteria-evaluation-logic)
   - [Configuring Response Builders](#configuring-response-builders)
     - [Delay](#delay)
+    - [Exception](#exception)
     - [Content](#content)
     - [Response Configuration Summary](#response-configuration-summary)
   - [Logging of the Request Matching Process](#logging-of-the-request-matching-process)
@@ -302,6 +303,34 @@ testRunner
 The delay feature is useful when you want to test a workflow for a scenario where a call to an external service takes longer than expected and the workflow times out.
 
 
+### Exception
+
+Use the `ThrowsException(Exception exceptionToThrow)` method to throw an exception in the mock response builder. This could be used to simulate an exception in a local .NET Framework function that is called by a workflow, using the _Call a local function_ action.
+
+This example configures a response to throw an `InvalidOperationException` exception:
+
+```c#
+testRunner
+    .AddMockResponse(
+        MockRequestMatcher.Create()
+        .UsingPost()
+        .WithPath(PathMatchType.Exact, "/api/v1/UpdateCustomer"))
+    .RespondWith(
+        MockResponseBuilder.Create()
+        .ThrowsException(new InvalidOperationException("This is an exception message")));
+```
+
+The text execution logs will show that the exception was thrown in the response builder:
+
+```txt
+Checking mock request matcher #1:
+  Matched
+  EXCEPTION: This is an exception message
+```
+
+> The _Call a local function_ workflow action does not record the exception type or the exception message that was configured in the thrown exception in the called function. The action only records that the action failed, using the action status.
+
+
 ### Content
 
 Use the `WithContent()`, `WithContentAsJson()` and `WithContentAsPlainText` methods to configure the content for the response. Configuration of a response using these methods is optional because a response does not need content.
@@ -367,6 +396,7 @@ This table summarises all of the configurations for a Response Builder.
 | Delay | `AfterDelay(TimeSpan delay)` | After a delay of `delay`. |
 | Delay | `AfterDelay(int secondsMin, int secondsMax)` | After a random delay (in seconds) between `secondsMin` and `secondsMax`. |
 | Delay | `AfterDelay(TimeSpan min, TimeSpan max)` | After a random delay (in milliseconds) between `min` and `max`. |
+| Exception | `ThrowsException(Exception exceptionToThrow)` | Status code to 500 (Internal Server Error) as a result of an exception being thrown in the response builder. |
 | Content | `WithContent(Func<HttpContent> content)` | Content based on the [HttpContent](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpcontent) output of the delegate function `content`. |
 | Content | `WithContentAsJson(Stream jsonStream)` | Content from the stream `jsonStream` with a content type of `application/json`. |
 | Content | `WithContentAsJson(string jsonString)` | Content from the string `jsonString` with a content type of `application/json`. |
