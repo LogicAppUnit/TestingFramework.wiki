@@ -33,7 +33,7 @@ Request Matchers can be configured in two places:
 - In a test case using the `ITestRunner.AddMockResponse()` method.
 - In a test class Initialization method using the `WorkflowTestBase.AddMockResponse()` method. <br /> This is useful when you have many test cases in a test class and the you want to configure the same Request Matcher for all tests in the class. In this case, just define the Request Matcher once, in the test class Initialization method.
 
-Request Matchers that are configured in a test method have a higher priority than those configured in the test class. All Fluent Request Matchers have a higher priority than a [delegate function](Setting-up-a-Test#delegate-function) configured in the test case.
+Request Matchers that are configured in a test case have a higher priority than those configured in the test class. All Fluent Request Matchers have a higher priority than a [delegate function](Setting-up-a-Test#delegate-function) configured in the test case.
 
 A Response Builder is configured for a Request Matcher using the `IMockResponse.RespondWith()` method. This is an example of a simple Request Matcher and Response Builder:
 
@@ -317,7 +317,7 @@ testRunner
         .WithPath(PathMatchType.Exact, "/api/v1/UpdateCustomer"))
     .RespondWith(
         MockResponseBuilder.Create()
-        .ThrowsException(new InvalidOperationException("This is an exception message")));
+        .ThrowsException(new InvalidOperationException("The customer could not be updated")));
 ```
 
 The text execution logs will show that the exception was thrown in the response builder:
@@ -325,10 +325,10 @@ The text execution logs will show that the exception was thrown in the response 
 ```txt
 Checking mock request matcher #1:
   Matched
-  EXCEPTION: This is an exception message
+  EXCEPTION: The customer could not be updated
 ```
 
-> The _Call a local function_ workflow action does not record the exception type or the exception message that was configured in the thrown exception in the called function. The action only records that the action failed, using the action status.
+> The _Call a local function_ workflow action does not record the exception type or the exception message that was configured in the thrown exception. The action only records that the action failed, via the action status.
 
 
 ### Content
