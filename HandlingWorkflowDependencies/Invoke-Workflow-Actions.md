@@ -50,7 +50,7 @@ The testing framework will replace the action with a HTTP action that calls the 
             "type": "none"
         }
     },
-    "operationOptions": "DisableAsyncPattern, SuppressWorkflowHeaders"
+    "operationOptions": "DisableAsyncPattern"
 }
 ```
 

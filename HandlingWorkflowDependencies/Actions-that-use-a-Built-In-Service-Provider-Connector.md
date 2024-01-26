@@ -54,7 +54,7 @@ The testing framework will update the action and replace the built-in connector 
             "type": "none"
         }
     },
-    "operationOptions": "DisableAsyncPattern, SuppressWorkflowHeaders"
+    "operationOptions": "DisableAsyncPattern"
 }
 ```
 

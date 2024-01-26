@@ -3,7 +3,7 @@ Workflow actions that communicate with external dependencies can be configured f
 The testing framework will automatically modify a workflow to remove retry policies for the following action types and replace with a retry policy of type `none`. This feature ensures that failure scenarios can be tested without automatic retries and long test durations. For each type of action, the replacement is enabled or disabled by a configuration option in the `testConfiguration.json` file:
 
 | Action Type | Configuration Option |
-|-------------|----------------------|
+|:------------|:---------------------|
 | HTTP | workflow.removeHttpRetryConfiguration |
 | Managed API connection | workflow.removeManagedApiConnectionRetryConfiguration |
 
