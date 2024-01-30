@@ -92,9 +92,7 @@ Some of the criteria types are described below, followed by a [table that summar
 
 ### Workflow Action Name
 
-Request Matchers can be configured to check the name of the workflow action that sent the request, using this method:
-
-- `FromAction(params string[] actionNames)`
+Request Matchers can be configured to check the name of the workflow action that sent the request using the `FromAction(params string[] actionNames)` method.
 
 This method uses the `x-ms-workflow-operation-name` HTTP header in the request to identify the action name. The header is added by the workflow runtime to all HTTP actions, and actions using a managed API connection, unless the _Suppress workflow headers_ setting has been enabled for the action. If your workflow contains actions where the _Suppress workflow headers_ setting is enabled, do not use the `FromAction` matcher, otherwise you will see this message in the test execution log:
 
