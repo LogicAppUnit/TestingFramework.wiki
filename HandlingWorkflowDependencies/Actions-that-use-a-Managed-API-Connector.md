@@ -55,7 +55,7 @@ The configuration of a Managed API connection includes an [authentication type](
 There are three permitted values for the authentication type:
 
 | Value | Usage | Description |
-|-------|-------|-------------|
+|:------|:------|:------------|
 | [Raw](https://learn.microsoft.com/en-us/azure/logic-apps/devops-deployment-single-tenant-azure-logic-apps#raw) | Local development environment | Designed for development use only, not production. The token has a 7-day expiration. |
 | ActiveDirectoryOAuth | Local development environment | Uses a client id and secret to authenticate using an App Registration in Microsoft Entra ID. |
 | [ManagedServiceIdentity](https://learn.microsoft.com/en-us/azure/logic-apps/devops-deployment-single-tenant-azure-logic-apps#managed-identity) | Azure only | Uses the managed identity associated with the Logic App. This is the default and recommended authentication type to use for workflows hosted and run in Azure. |
@@ -63,7 +63,8 @@ There are three permitted values for the authentication type:
 When a workflow is run locally in a developer's environment, or on a build server, the managed API connection configuration in the `connections.json` file must use the `Raw` or `ActiveDirectoryOAuth` authentication types. If the `ManagedServiceIdentity` type is used, the Functions runtime will fail to start with this error:
 
 ```txt
-The API connection reference name <connection name> has invalid authentication type ManagedServiceIdentity. Only 'Raw' or 'ActiveDirectoryOAuth' authentication type is allowed in local developer environment
+The API connection reference name <connection name> has invalid authentication type ManagedServiceIdentity.
+Only 'Raw' or 'ActiveDirectoryOAuth' authentication type is allowed in local developer environment
 ```
 
 
@@ -74,5 +75,6 @@ The testing framework will automatically check the `connections.json` file for a
 If there are any managed API connections using the `ManagedServiceIdentity` authentication type, an exception will be thrown by the testing framework:
 
 ```txt
-There is 1 managed API connection (<connection name>) that is configured to use the 'ManagedServiceIdentity' authentication type. Only the 'Raw' and 'ActiveDirectoryOAuth' authentication types are allowed in a local developer environment.
+There is 1 managed API connection (<connection name>) that is configured to use the 'ManagedServiceIdentity' authentication type.
+Only the 'Raw' and 'ActiveDirectoryOAuth' authentication types are allowed in a local developer environment.
 ```
