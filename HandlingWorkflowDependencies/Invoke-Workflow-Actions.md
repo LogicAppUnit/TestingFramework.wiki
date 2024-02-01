@@ -54,7 +54,7 @@ The testing framework will replace the action with a HTTP action that calls the 
 }
 ```
 
-The contents of the `inputs` attribute in the original action configuration is included in the JSON request body that is sent to the mock HTTP server. This includes the called workflow name, any headers and the body content. The request is sent to the mock HTTP server using a URL that includes the action name. The test case can assert the contents of the request to ensure that the headers and body content match expectations. 
+The contents of the `inputs` attribute in the original action configuration is included in the JSON request body that is sent to the mock HTTP server. This includes the name of the called workflow, any headers and the body content. The request is sent to the mock HTTP server using a URL that includes the action name. The test case can assert the contents of the request to ensure that the headers and body content match expectations. 
 
 The test execution log will include logging to show when an `Invoke Workflow` action has been replaced with a HTTP action:
 
