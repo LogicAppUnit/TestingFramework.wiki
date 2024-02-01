@@ -12,7 +12,7 @@ The testing framework will automatically remove the following dependencies when 
 - [[Actions that use a Built-In Service Provider Connector]]
 - [[Actions that use a Managed API Connector]]
 - [[Invoke Workflow actions]] that call a child workflow
-- [[Call a Local Function actions]] that call a local function written using the .NET Framework
+- [[Call Local Function actions]] that call a local function written using the .NET Framework
 - [[External URLs configured in the Settings file]]
 
 The testing framework will also remove any [[retry policies]] for actions to improve the run-time execution time for the tests.
