@@ -14,7 +14,7 @@ The framework includes these high-level capabilities:
 - [Replace non-HTTP triggers with HTTP triggers](Workflow-Triggers) to enable automated testing of every workflow, irrespective of the trigger type.
 - Remove external service dependencies for [built-in service provider connectors](Actions-that-use-a-Built-In-Service-Provider-Connector) by replacing these actions with HTTP actions and a mock HTTP server that is managed by the framework.
 - Remove external service dependencies for [managed API connectors](Actions-that-use-a-Managed-API-Connector) by automatically re-configuring managed API connections to use a mock HTTP server that is managed by the framework.
-- Remove dependencies on [invoked workflows](Invoke-Workflow-Actions) by replacing the Invoke Workflow actions with HTTP actions and a mock HTTP server that is managed by the framework.
+- Remove dependencies on [invoked workflows](Invoke-Workflow-Actions) and [called local functions](Call-Local-Function-Actions) by replacing the _Invoke Workflow_ and _Call Local Function_ actions with HTTP actions and a mock HTTP server that is managed by the framework.
 - Remove all [retry policies](Retry-Policies) to ensure that tests exercising failure scenarios do not take a long time to execute.
 - Remove [chunking configuration](HTTP-Actions-and-Chunking) for HTTP actions.
 - A [fluent API](Fluent-API) to configure request matching and the creation of responses for the mock HTTP server.
