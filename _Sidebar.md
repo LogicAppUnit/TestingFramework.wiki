@@ -21,13 +21,15 @@
 * [[Fluent API]]
 * [[Automated testing using a DevOps pipeline]]
 * [[Summary of Test Configuration Options]]
-* [[Example Built-In Connector Mock Requests and Responses]]
-  * Service Bus
-    * [Send Message action](Service-Bus-Send-Message-action)
-  * SMTP
-    * [Send Email action](SMTP-Send-Email-action)
-  * Storage Account
-    * [Read Blob Content action](Storage-Account-Read-Blob-Content-action)
-    * [Upload Blob action](Storage-Account-Upload-Blob-action)
-  * SQL Server
-    * [Execute Query action](SQL-Execute-Query-action)
+* [[Example Mock Requests and Responses]]
+  * [Call a Local Function action](Call-Local-Function-action)
+  * Built-In Connectors:
+    * Service Bus
+      * [Send Message action](Service-Bus-Send-Message-action)
+    * SMTP
+      * [Send Email action](SMTP-Send-Email-action)
+    * Storage Account
+      * [Read Blob Content action](Storage-Account-Read-Blob-Content-action)
+      * [Upload Blob action](Storage-Account-Upload-Blob-action)
+    * SQL Server
+      * [Execute Query action](SQL-Execute-Query-action)

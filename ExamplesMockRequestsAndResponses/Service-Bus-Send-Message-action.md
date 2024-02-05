@@ -1,4 +1,4 @@
-This is an example of JSON request message content for a mocked Service Bus Send Message action.
+This is an example of JSON request message content for a mocked _Service Bus Send Message_ action.
 
 ## Request
 

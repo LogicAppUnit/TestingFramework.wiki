@@ -1,4 +1,4 @@
-This is an example of JSON request and response message content for a mocked SQL Execute Query action.
+This is an example of JSON request and response message content for a mocked _SQL Execute Query_ action.
 
 ## Request
 

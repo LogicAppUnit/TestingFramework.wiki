@@ -1,4 +1,4 @@
-This is an example of JSON request and response message content for a mocked SMTP Send Email action.
+This is an example of JSON request and response message content for a mocked _SMTP Send Email_ action.
 
 ## Request
 

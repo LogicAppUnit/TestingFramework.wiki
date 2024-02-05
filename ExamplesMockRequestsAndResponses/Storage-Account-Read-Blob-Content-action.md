@@ -1,10 +1,8 @@
-This is an example of JSON request and response message content for a mocked Storage Account Read Blob Content action.
+This is an example of JSON request and response message content for a mocked _Storage Account Read Blob Content_ action.
 
 ## Request
 
 The name of the blob container is located in the `containerName` field and the name of the blob is located in the `blobName` field.
-
-
 
 ```json
 {

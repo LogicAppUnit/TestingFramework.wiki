@@ -1,4 +1,4 @@
-This is an example of JSON request and response message content for a mocked Storage Account Upload Blob action.
+This is an example of JSON request and response message content for a mocked _Storage Account Upload Blob_ action.
 
 ## Request
 
