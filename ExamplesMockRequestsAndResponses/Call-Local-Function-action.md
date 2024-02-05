@@ -41,7 +41,7 @@ public class Weather
 }
 ```
 
-You can easily mock this request and response using the Fluent API:
+You can easily mock this request and response using the [[Fluent API]]:
 
 ```c#
 testRunner
@@ -62,7 +62,7 @@ testRunner
 
 The _Call a Local Function_ action cannot return a HTTP status code indicating a failure because the action does not use the HTTP protocol to invoke the function. Instead, the called function can throw an exception which is caught by the Logic App runtime and presented to the workflow as a failed action.
 
-You can simulate the throwing of an exception in the called function using the Fluent API:
+You can simulate the throwing of an exception in the called function using the [[Fluent API]]:
 
 ```c#
 testRunner
