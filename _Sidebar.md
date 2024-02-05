@@ -23,6 +23,7 @@
 * [[Summary of Test Configuration Options]]
 * [[Example Mock Requests and Responses]]
   * [Call a Local Function action](Call-Local-Function-action)
+  * [Invoke Workflow action](Invoke-Workflow-action)
   * Built-In Connectors:
     * Service Bus
       * [Send Message action](Service-Bus-Send-Message-action)
