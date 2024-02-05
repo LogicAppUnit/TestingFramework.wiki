@@ -45,7 +45,7 @@ The testing framework will replace the action with a HTTP action that calls the 
 
 The contents of the `inputs` attribute in the original action configuration is included in the JSON request body that is sent to the mock HTTP server. This includes the name of the called function and any parameters. The request is sent to the mock HTTP server using a URL that includes the action name. The test case can assert the contents of the request to ensure that the parameters match expectations. 
 
-The test execution log will include logging to show when an `Call a Local Function` action has been replaced with a HTTP action:
+The test execution log will include logging to show when a `Call a Local Function` action has been replaced with a HTTP action:
 
 ```txt
 Updating Call Local Function actions to replace call with a HTTP action for the mock test server:
