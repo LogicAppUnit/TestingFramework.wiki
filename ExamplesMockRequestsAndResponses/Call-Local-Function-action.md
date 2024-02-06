@@ -14,7 +14,7 @@ The name of the function is located in the `functionName` field and the input pa
 }
 ```
 
-The structure of the JSON in the `parameters` field must match the request signature of the function that is being called.
+The structure of the JSON in the `parameters` field will match the request signature of the function that is being called.
 
 ## Successful Response
 
@@ -74,3 +74,5 @@ testRunner
 ```
 
 In this scenario the HTTP action (that is added by the testing framework and replaces the mocked _Call a Local Function_ action) will return a HTTP 500 (Internal Server Error) status code which is presented to the workflow as a failed action, just like the mocked _Call a Local Function_ action would have done.
+
+If you are using a delegate function to create responses, you can simply throw an exception in the delegate function to acheive the same result.
