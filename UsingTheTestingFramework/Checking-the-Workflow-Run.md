@@ -160,14 +160,19 @@ You can check if a workflow was terminated using the the `TestRunner.WorkflowWas
 Assert.IsTrue(testRunner.WorkflowWasTerminated);
 ```
 
-If a workflow was terminated with a `Failed` status, you can check the termination error code and message using the `TestRunner.WorkflowTerminationCode` and `TestRunner.WorkflowTerminationMessage` properties:
+If a workflow was terminated with a `Failed` status, you can check the termination error code and message using the `TestRunner.WorkflowTerminationCode`, `TestRunner.WorkflowTerminationCodeAsString` and `TestRunner.WorkflowTerminationMessage` properties:
 
 ```c#
-// Check termination error code and message
+// Check an integer termination error code and message
 Assert.AreEqual((int)HttpStatusCode.InternalServerError, testRunner.WorkflowTerminationCode);
 Assert.AreEqual("Language Code 'xx-GB' is not valid", testRunner.WorkflowTerminationMessage);
+
+// Check a string termination error code and message
+Assert.AreEqual("VeryBadErrorCode", testRunner.WorkflowTerminationCodeAsString);
+Assert.AreEqual("It has all gone wrong", testRunner.WorkflowTerminationMessage);
+
 ```
 
-If the workflow was not terminated, or terminated with a status of `Cancelled` or `Succeeded`, these two properties will return `null`.
+If the workflow was not terminated, or terminated with a status of `Cancelled` or `Succeeded`, these properties will return `null`.
 
 > If a workflow uses a HTTP trigger and includes a HTTP Response action, and the workflow is terminated **before** the HTTP response action, the workflow response status code will be HTTP 502 (Bad Gateway). This is because the Terminate action will stop the workflow run and the HTTP Response action will never be called, resulting in no HTTP response being returned to the caller - which in this instance is the test case.
